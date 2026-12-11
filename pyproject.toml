@@ -1,0 +1,41 @@
+[project]
+name = "api-contract-chaos-lab"
+version = "0.1.0"
+description = "OpenAPI/Pydantic Contract Fuzzer, Chaos Fault-Injection Proxy, Circuit Breaker, and p95 Load Bench"
+readme = "README.md"
+authors = [
+    { name = "Padjaphon Boonchoo", email = "367748504+Padjaphon-boonchoo@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "httpx>=0.28.0",
+    "pandas>=2.2.0",
+    "plotly>=6.0.0",
+    "pydantic>=2.10.0",
+    "streamlit>=1.42.0",
+    "uvicorn[standard]>=0.34.0",
+]
+
+[project.scripts]
+chaos-lab = "api_contract_chaos_lab.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.21,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.9.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
